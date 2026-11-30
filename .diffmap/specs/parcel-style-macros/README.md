@@ -23,5 +23,6 @@ const authoringApp = compile(maui.style, appSource);    // opt-in macro setup
 - [Phase 2: Publish CSS](03-publish-css.md) connects library publishing, app compilation, and CSS optimization.
 - [Phase 2: Style composition](04-style-composition.md) sets cascade, overrides, and runtime-value boundaries.
 - [Phase 3: Release gates](05-release-gates.md) validates real tarballs and integration risks before widening support.
+- [Compare styling options](06-compare-options.md) weighs runtime Purse, the proposed macro, and StyleX, including measured performance and its limits.
 
 Current contracts: [[src/index.ts]], [[src/purse.tsx#style]], [[src/purse.tsx#useStyles]], [[src/cssVar.test.ts]], [[e2e/purse.browser.test.tsx]]. Macro `StyleString` is not a runtime Purse `StyleElement`.

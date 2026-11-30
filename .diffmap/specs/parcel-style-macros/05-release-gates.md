@@ -16,6 +16,7 @@
 | Export map breaks consumers | Test root `main`/`types` compatibility, supported deep imports, TypeScript NodeNext/bundler resolution, and the root Parcel `source` condition. New entries must resolve Node-safe built files. |
 | Compiler changes semantics | Assert numeric `4` and string `"4"` match while `"04"` does not; readonly shorthands, invalid tokens, boolean conditions, allowed overrides, merge precedence, two-theme isolation, and encoder/hash collision fixtures. |
 | CSS ordering or split assets | Inspect computed styles with component/app sheets loaded in either order, lazy routes, and duplicates inside versus across assets. Test explicit root layer order and mixed unlayered Purse rules. |
+| Button cold-load resize | Fresh browser loads of `/components/buttons` and a real consumer: record the first second after buttons appear and measure content width/padding across frames. Static styles must exist before the first measurement; no mount-only resize or padding animation may remain, while intentional pending-state animations must still work. Switching engines alone is not a pass. |
 | HMR retains stale state | Edit a token, condition, and removed style repeatedly; inspect updated CSS and generated functions without a reload. Verify no sweep timer or unbounded dynamic registry remains after cleanup. |
 | Next.js is assumed compatible | Start with precompiled components + global CSS at the supported app entry; check server render, hydration, and React Aria client boundaries. Test app macro authoring separately for webpack and Turbopack; Vite success proves neither. |
 
@@ -30,5 +31,7 @@ const supported = {
 ```
 
 Existing gates: [[src/purse.test.ts]], [[src/cssVar.test.ts]], [[e2e/purse.browser.test.tsx]], [[package.json]], [[.github/workflows/ci.yml]]. Add focused public-contract tests and real consumer fixtures during implementation; do not replace existing runtime coverage with macro snapshots.
+
+Cold-load evidence: the [Maui investigation](https://ampcode.com/threads/T-d1c1175c-ae8a-49e8-87fe-bea8dcb8b273) observed child measurement before ancestor runtime style injection (**46.906px → 40.203px** content), plus an independent **150ms padding 6px → 12px** transition. Pre-mount settled CSS held outer width at **64.203px**; a naive insertion-effect rename failed with provider attachment ordering implicated. These controls motivate the gate, not a verified macro/StyleX fix. See [comparison details](06-compare-options.md#cold-load-timing).
 
 **Deferred:** automatic Maui migration, a CSS-variable helper, arbitrary boolean-name inference, cross-theme merge guarantees, universal CSS deduplication, and unverified Next.js macro support. Decide stable namespace/version policy and supported bundler versions before publishing the pilot.
